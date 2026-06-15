@@ -118,8 +118,7 @@
         </dependency>
 
 		</dependencies>
-
-	<build>
+    <build>
 		<plugins>
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
@@ -169,7 +168,56 @@
 					</execution>
 				</executions>
 			</plugin>
-		</plugins>
-	</build>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.11</version>
+				<executions>
+					<!-- Attach JaCoCo agent -->
+					<execution>
+						<id>prepare-agent</id>
+						<goals>
+							<goal>prepare-agent</goal>
+						</goals>
+					</execution>
+
+					<!-- Generate report -->
+					<execution>
+						<id>report</id>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.pitest</groupId>
+				<artifactId>pitest-maven</artifactId>
+				<version>1.19.0</version>
+				<configuration>
+					<targetClasses>
+						<param>com.employeemanagementsystem.Empsys.*</param>
+					</targetClasses>
+					<targetTests>
+						<param>com.employeemanagementsystem.*</param>
+					</targetTests>
+					<outputFormats>
+						<param>HTML</param>
+					</outputFormats>
+					<timestampedReports>false</timestampedReports>
+				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>org.pitest</groupId>
+						<artifactId>pitest-junit5-plugin</artifactId>
+						<version>1.2.2</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+ 
+    </plugins>
+    </build>
+	
 
 </project>

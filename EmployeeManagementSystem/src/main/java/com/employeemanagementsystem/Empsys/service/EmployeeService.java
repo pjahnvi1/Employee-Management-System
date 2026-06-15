@@ -56,7 +56,7 @@ public class EmployeeService implements IEmployeeService{
 			throw new BadRequestException("Employee name cannot be null or empty");
 		}
 		
-		if(employeeDto.getSalary()==null||employeeDto.getSalary()<0) {
+		if(employeeDto.getSalary()==null||employeeDto.getSalary()<=0) {
 			log.warn("Invalid salary receieved: {}", employeeDto.getSalary());
 			throw new BadRequestException("Salary cannot be null or negative");
 		}
@@ -151,7 +151,7 @@ public class EmployeeService implements IEmployeeService{
 					throw new BadRequestException("Employee name cannot be null or empty");
 				}
 				
-				if(employeeDto.getSalary()<0) {
+				if(employeeDto.getSalary()==null||employeeDto.getSalary()<=0) {
 					
 					log.warn("Invalid salary received: {}", employeeDto.getSalary());
 					
